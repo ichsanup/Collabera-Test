@@ -3,82 +3,78 @@
 
 ### Requirements
 
-Install Postman Desktop.
+- Install Postman Desktop.
 
-Create a GoREST personal access token.
+- Create a GoREST personal access token.
 
-Import the collection.
+- Import the collection.
 
-Set the access_token collection variable to your token.
+- Set the access_token collection variable to your token.
 
-How to get the token
+- How to get the token
 
-Open https://gorest.co.in/
+- Open https://gorest.co.in/
 
-Sign in.
+- Sign in.
 
-Open Access Tokens / create a personal access token.
+- Open Access Tokens / create a personal access token.
 
-Copy the token.
+- Copy the token.
 
-In Postman, open the collection -> Variables.
+- In Postman, open the collection -> Variables.
 
-Set CURRENT VALUE of access_token to the token.
+- Set CURRENT VALUE of access_token to the token.
 
-Do not commit or share the token.
-
-Execute the tests
+- Execute the tests
 
 ## Scenario 1 - Create Employee
 
 Run:Scenario 1 - Create Employee
 
-The request sends:
+### The request sends:
 
-Method: POST
+- Method: POST
 
-URL: https://gorest.co.in/public/v2/users
+- URL: https://gorest.co.in/public/v2/users
 
-Name: API Test Employee
+- Name: API Test Employee
 
-Gender: male
+- Gender: male
 
-Email: generated dynamically for every run
+- Email: generated dynamically for every run
 
-Status: active
+- Status: active
 
-Automated assertions:
+### Automated assertions:
 
-HTTP status is 201 Created
+- HTTP status is 201 Created
 
-Response contains id
+- Response contains id
 
-id is a JavaScript number
+- id is a JavaScript number
 
-Returned name/gender/email/status match the request
+- Returned name/gender/email/status match the request
 
 ## Scenario 2 - Verify First User Status
 
 Run:Scenario 2 - Verify First User Status
 
-The request sends:
+### The request sends:
 
-Method: GET
+- Method: GET
 
-URL: https://gorest.co.in/public/v2/users?page=1&per_page=1
+- URL: https://gorest.co.in/public/v2/users?page=1&per_page=1
 
-Automated assertions:
+### Automated assertions:
 
-HTTP status is 200 OK
+- HTTP status is 200 OK
 
-Response is a non-empty array
+- Response is a non-empty array
 
-First entry status is either active or inactive
+- First entry status is either active or inactive
 
-Run both
+- Run both
 
-In Postman, select the collection and use Collection Runner. Both requests can be executed in order.
+- In Postman, select the collection and use Collection Runner. Both requests can be executed in order.
 
-Important
-
-### The token is intentionally NOT included in this file. Set it locally in Postman before running Scenario 1.
+### Important : The token is intentionally NOT included in this file. Set it locally in Postman before running Scenario 1.
