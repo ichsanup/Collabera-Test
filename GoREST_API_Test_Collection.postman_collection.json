@@ -1,0 +1,161 @@
+{
+  "info": {
+    "_postman_id": "7f7e4a5d-8e9b-4f6e-9d5a-gorest-api-test",
+    "name": "GoREST API Test - Candidate Assessment",
+    "description": "API test for GoREST Scenario 1 and Scenario 2. Set the access_token collection variable before running the Create User request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://gorest.co.in/public/v2"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "created_user_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Scenario 1 - Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"API Test Employee\",\n  \"gender\": \"male\",\n  \"email\": \"{{unique_email}}\",\n  \"status\": \"active\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "description": "Creates a new user/employee with name, gender, unique email and active status."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('unique_email', 'qa.candidate.' + Date.now() + '@example.com');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status is 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test('Response contains an id', function () {",
+              "    pm.expect(body).to.have.property('id');",
+              "});",
+              "",
+              "pm.test('Returned id is numerical', function () {",
+              "    pm.expect(body.id).to.be.a('number');",
+              "});",
+              "",
+              "pm.test('Response contains requested employee fields', function () {",
+              "    pm.expect(body.name).to.eql('API Test Employee');",
+              "    pm.expect(body.gender).to.eql('male');",
+              "    pm.expect(body.email).to.eql(pm.variables.get('unique_email'));",
+              "    pm.expect(['active', 'inactive']).to.include(body.status);",
+              "});",
+              "",
+              "pm.collectionVariables.set('created_user_id', body.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scenario 2 - Verify First User Status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/users?page=1&per_page=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "per_page",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Gets exactly the first user and verifies its status is either active or inactive."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test('Response is a non-empty array', function () {",
+              "    pm.expect(body).to.be.an('array');",
+              "    pm.expect(body.length).to.be.greaterThan(0);",
+              "});",
+              "",
+              "pm.test('First entry status is active or inactive', function () {",
+              "    pm.expect(['active', 'inactive']).to.include(body[0].status);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
