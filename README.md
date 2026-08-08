@@ -1,7 +1,7 @@
 # Collabera-Test
 ## Section 2 API Test
 
-Requirements
+### Requirements
 
 Install Postman Desktop.
 
@@ -29,7 +29,7 @@ Do not commit or share the token.
 
 Execute the tests
 
-Scenario 1 - Create Employee
+## Scenario 1 - Create Employee
 
 Run:Scenario 1 - Create Employee
 
@@ -57,7 +57,7 @@ id is a JavaScript number
 
 Returned name/gender/email/status match the request
 
-Scenario 2 - Verify First User Status
+## Scenario 2 - Verify First User Status
 
 Run:Scenario 2 - Verify First User Status
 
@@ -81,4 +81,4 @@ In Postman, select the collection and use Collection Runner. Both requests can b
 
 Important
 
-The token is intentionally NOT included in this file. Set it locally in Postman before running Scenario 1.
+### The token is intentionally NOT included in this file. Set it locally in Postman before running Scenario 1.
